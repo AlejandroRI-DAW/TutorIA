@@ -1,0 +1,22 @@
+services:
+  # Servicio del Backend
+  backend:
+    build: ./backend
+    container_name: tutoria-api
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./backend/.env
+    restart: always
+
+  # Servicio del Frontend
+  frontend:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: tutoria-web
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: always
